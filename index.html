@@ -151,9 +151,22 @@ swiper-container{--swiper-pagination-color: #333;--swiper-pagination-bullet-inac
             display: none !important;
         }
 
-        /* ✅ Safe area fix: lisää padding-top notchin mukaan */
+        #vue-app {
+            --ticket-tabs-min-height: calc(env(safe-area-inset-top, 0px) + 2.25rem);
+        }
+
         #ticket-header {
-            padding-top: max(env(safe-area-inset-top), 20px) !important;
+            min-height: var(--ticket-tabs-min-height);
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        #ticket-header > :first-child {
+            flex: 1;
+            align-items: center;
+        }
+
+        #swiper-container .pt-\[6vh\] {
+            padding-top: max(6vh, var(--ticket-tabs-min-height));
         }
     
 
